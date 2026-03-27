@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "custom-language-interpreter"
+version = "0.1.0"
+description = "A custom language interpreter implemented in Python."
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["interpreter", "parser", "lexer", "ast", "compiler", "python"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Interpreters",
+]
+
+[project.scripts]
+custom-interpreter = "interpreter.runner:main"
