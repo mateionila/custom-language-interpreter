@@ -1,0 +1,11 @@
+fn makeCounter(start) {
+    var value = start;
+    return fn(step) {
+        value = value + step;
+        return value;
+    };
+}
+
+let counter = makeCounter(10);
+print(counter(2));
+print(counter(3));

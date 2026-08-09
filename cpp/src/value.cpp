@@ -1,5 +1,7 @@
 #include "value.hpp"
 
+#include "chunk.hpp"
+
 #include <array>
 #include <charconv>
 #include <cmath>
@@ -8,41 +10,56 @@
 #include <ostream>
 #include <sstream>
 
-namespace lox {
+namespace custom_lang {
 
-bool isNil(const Value& value) {
+bool isNone(const Value& value) {
     return std::holds_alternative<std::monostate>(value);
-}
-
-bool isTruthy(const Value& value) {
-    if (isNil(value)) {
-        return false;
-    }
-    if (const auto boolean = std::get_if<bool>(&value)) {
-        return *boolean;
-    }
-    return true;
 }
 
 bool valuesEqual(const Value& left, const Value& right) {
     if (left.index() != right.index()) {
         return false;
     }
-    if (isNil(left)) {
+    if (isNone(left)) {
         return true;
     }
     if (const auto boolean = std::get_if<bool>(&left)) {
         return *boolean == std::get<bool>(right);
     }
-    return std::get<double>(left) == std::get<double>(right);
+    if (const auto number = std::get_if<double>(&left)) {
+        return *number == std::get<double>(right);
+    }
+    if (const auto function = std::get_if<FunctionPtr>(&left)) {
+        return *function == std::get<FunctionPtr>(right);
+    }
+    if (const auto closure = std::get_if<ClosurePtr>(&left)) {
+        return *closure == std::get<ClosurePtr>(right);
+    }
+    return std::get<NativeFunctionPtr>(left) == std::get<NativeFunctionPtr>(right);
 }
 
 std::string valueToString(const Value& value) {
-    if (isNil(value)) {
-        return "nil";
+    if (isNone(value)) {
+        return "none";
     }
     if (const auto boolean = std::get_if<bool>(&value)) {
         return *boolean ? "true" : "false";
+    }
+
+    if (const auto function = std::get_if<FunctionPtr>(&value)) {
+        if ((*function)->name.empty()) {
+            return "<fn>";
+        }
+        return "<fn " + (*function)->name + ">";
+    }
+    if (const auto closure = std::get_if<ClosurePtr>(&value)) {
+        if ((*closure)->function->name.empty()) {
+            return "<fn>";
+        }
+        return "<fn " + (*closure)->function->name + ">";
+    }
+    if (const auto native = std::get_if<NativeFunctionPtr>(&value)) {
+        return "<native fn " + (*native)->name + ">";
     }
 
     const double number = std::get<double>(value);

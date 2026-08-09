@@ -3,7 +3,7 @@
 #include <cctype>
 #include <unordered_map>
 
-namespace lox {
+namespace custom_lang {
 
 LexerError::LexerError(std::size_t line, std::size_t column, const std::string& message)
     : std::runtime_error(message), line_(line), column_(column) {}
@@ -103,6 +103,18 @@ void Lexer::scanToken() {
         case '>':
             addToken(match('=') ? TokenType::GreaterEqual : TokenType::Greater);
             break;
+        case '&':
+            if (!match('&')) {
+                throw LexerError(tokenLine_, tokenColumn_, "Expected '&' after '&'.");
+            }
+            addToken(TokenType::AndAnd);
+            break;
+        case '|':
+            if (!match('|')) {
+                throw LexerError(tokenLine_, tokenColumn_, "Expected '|' after '|'.");
+            }
+            addToken(TokenType::OrOr);
+            break;
         case '/':
             if (match('/')) {
                 while (peek() != '\n' && !isAtEnd()) {
@@ -156,12 +168,11 @@ void Lexer::identifier() {
     }
 
     static const std::unordered_map<std::string, TokenType> keywords{
-        {"and", TokenType::And},       {"else", TokenType::Else},
-        {"false", TokenType::False},   {"fun", TokenType::Fun},
-        {"if", TokenType::If},         {"nil", TokenType::Nil},
-        {"or", TokenType::Or},         {"print", TokenType::Print},
+        {"else", TokenType::Else},   {"false", TokenType::False},
+        {"fn", TokenType::Fn},       {"if", TokenType::If},
+        {"let", TokenType::Let},     {"none", TokenType::None},
         {"return", TokenType::Return}, {"true", TokenType::True},
-        {"var", TokenType::Var},       {"while", TokenType::While},
+        {"var", TokenType::Var},     {"while", TokenType::While},
     };
 
     const std::string lexeme = source_.substr(start_, current_ - start_);

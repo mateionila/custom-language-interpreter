@@ -4,7 +4,7 @@
 #include <optional>
 #include <string>
 
-namespace lox {
+namespace custom_lang {
 
 enum class TokenType {
     LeftParen,
@@ -25,16 +25,16 @@ enum class TokenType {
     GreaterEqual,
     Less,
     LessEqual,
+    AndAnd,
+    OrOr,
     Identifier,
     Number,
-    And,
     Else,
     False,
-    Fun,
+    Fn,
     If,
-    Nil,
-    Or,
-    Print,
+    Let,
+    None,
     Return,
     True,
     Var,

@@ -7,7 +7,7 @@
 #include <string_view>
 #include <vector>
 
-namespace lox {
+namespace custom_lang {
 
 class LexerError : public std::runtime_error {
 public:

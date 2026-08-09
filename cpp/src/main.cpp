@@ -33,41 +33,41 @@ int main(int argc, char* argv[]) {
         disassemble = true;
         path = argv[2];
     } else {
-        std::cerr << "Usage: lox [--disassemble] <source-file>\n";
+        std::cerr << "Usage: custom_lang [--disassemble] <source-file>\n";
         return 64;
     }
 
     try {
-        lox::Lexer lexer(readSource(path));
-        lox::Parser parser(lexer.tokenize());
-        lox::Program program = parser.parse();
-        lox::Compiler compiler;
-        const lox::Chunk chunk = compiler.compile(program);
+        custom_lang::Lexer lexer(readSource(path));
+        custom_lang::Parser parser(lexer.tokenize());
+        custom_lang::Program program = parser.parse();
+        custom_lang::Compiler compiler;
+        const custom_lang::Chunk chunk = compiler.compile(program);
         if (disassemble) {
-            lox::disassembleChunk(chunk, path, std::cout);
+            custom_lang::disassembleChunk(chunk, path, std::cout);
         }
-        lox::VM vm;
-        const lox::Value result = vm.execute(chunk, std::cout);
-        if (!lox::isNil(result)) {
-            std::cout << lox::valueToString(result) << '\n';
-        }
+        custom_lang::VM vm;
+        vm.execute(chunk, std::cout);
         return 0;
     } catch (const std::ios_base::failure& error) {
         std::cerr << error.what() << '\n';
         return 66;
-    } catch (const lox::LexerError& error) {
+    } catch (const custom_lang::LexerError& error) {
         std::cerr << "Compile error [line " << error.line() << ", column " << error.column()
                   << "]: " << error.what() << '\n';
         return 65;
-    } catch (const lox::ParseError& error) {
+    } catch (const custom_lang::ParseError& error) {
         std::cerr << "Compile error [line " << error.line() << ", column " << error.column()
                   << "]: " << error.what() << '\n';
         return 65;
-    } catch (const lox::CompileError& error) {
+    } catch (const custom_lang::CompileError& error) {
         std::cerr << "Compile error [line " << error.line() << "]: " << error.what() << '\n';
         return 65;
-    } catch (const lox::RuntimeError& error) {
+    } catch (const custom_lang::RuntimeError& error) {
         std::cerr << "Runtime error [line " << error.line() << "]: " << error.what() << '\n';
+        for (const auto& frame : error.stackTrace()) {
+            std::cerr << "  at " << frame.function << " [line " << frame.line << "]\n";
+        }
         return 70;
     }
 }

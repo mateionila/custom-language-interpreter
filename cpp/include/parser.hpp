@@ -6,9 +6,10 @@
 #include <initializer_list>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
-namespace lox {
+namespace custom_lang {
 
 class ParseError : public std::runtime_error {
 public:
@@ -29,18 +30,33 @@ public:
     Program parse();
 
 private:
+    StatementPtr declaration();
+    StatementPtr variableDeclaration(bool isMutable);
+    StatementPtr functionDeclaration();
     StatementPtr statement();
-    StatementPtr printStatement();
+    StatementPtr ifStatement();
+    StatementPtr whileStatement();
+    StatementPtr returnStatement();
+    StatementPtr blockStatement();
     StatementPtr expressionStatement();
+    std::vector<StatementPtr> block();
     ExpressionPtr expression();
+    ExpressionPtr assignment();
+    ExpressionPtr logicalOr();
+    ExpressionPtr logicalAnd();
     ExpressionPtr equality();
     ExpressionPtr comparison();
     ExpressionPtr term();
     ExpressionPtr factor();
     ExpressionPtr unary();
+    ExpressionPtr call();
+    ExpressionPtr finishCall(ExpressionPtr callee);
     ExpressionPtr primary();
+    ExpressionPtr anonymousFunction();
+    std::pair<std::vector<Token>, std::vector<StatementPtr>> functionBody();
     bool match(std::initializer_list<TokenType> types);
     bool check(TokenType type) const;
+    bool checkNext(TokenType type) const;
     const Token& advance();
     bool isAtEnd() const;
     const Token& peek() const;
