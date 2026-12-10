@@ -1,0 +1,19 @@
+fun makeCounter() {
+    var count = 0;
+    fun step(amount) {
+        count = count + amount;
+        return count;
+    }
+    return step;
+}
+
+var bump = makeCounter();
+var i = 0;
+var last = 0;
+
+while (i < 600000) {
+    last = bump(2);
+    i = i + 1;
+}
+
+print last;

@@ -1,0 +1,92 @@
+{
+  "environment": {
+    "os": "Darwin 25.5.0 (26.5.2)",
+    "machine": "arm64",
+    "cpu": "Apple M3",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cmake": "cmake version 4.2.1",
+    "cmake_build_type": "Release",
+    "python": "CPython 3.12.4",
+    "python_executable": "/Applications/anaconda/anaconda3/bin/python3"
+  },
+  "benchmarks": {
+    "fib": {
+      "treewalk_exec_s": 2.2705716260243207,
+      "native_cpython_s": 0.01598345802631229,
+      "cpp_vm_exec_s": 0.08050841599470004,
+      "total_ratio": 28.202910192318214,
+      "treewalk_over_native_cpython": 142.05759619016484,
+      "native_cpython_over_cpp": 0.19853151783988024,
+      "native_samples": [
+        0.01621841700398363,
+        0.016324750002240762,
+        0.016058499983046204,
+        0.0159200000052806,
+        0.01580762499361299,
+        0.015894999989541247,
+        0.01598345802631229
+      ],
+      "profile": {
+        "total_tottime_s": 0.45399274700000003,
+        "dispatch_tottime_s": 0.151776884,
+        "dispatch_fraction": 0.3343156581309877,
+        "ast_node_visits": 407342,
+        "profile_scale_factor": 17.94475028937636,
+        "ast_node_visits_at_full_scale": 7309650.472375144
+      },
+      "treewalk_ns_per_ast_node": 310.62656615461094
+    },
+    "loop": {
+      "treewalk_exec_s": 2.8970894170051906,
+      "native_cpython_s": 0.024956334003945813,
+      "cpp_vm_exec_s": 0.13399954099440947,
+      "total_ratio": 21.6201443341217,
+      "treewalk_over_native_cpython": 116.08633770277059,
+      "native_cpython_over_cpp": 0.18624193649280488,
+      "native_samples": [
+        0.025041749991942197,
+        0.024956334003945813,
+        0.024904749996494502,
+        0.02501154100173153,
+        0.02489104197593406,
+        0.0250119169941172,
+        0.02475579100428149
+      ],
+      "profile": {
+        "total_tottime_s": 0.8549071640000001,
+        "dispatch_tottime_s": 0.45362367100000006,
+        "dispatch_fraction": 0.5306116150408117,
+        "ast_node_visits": 1320040,
+        "profile_scale_factor": 10.0,
+        "ast_node_visits_at_full_scale": 13200400.0
+      },
+      "treewalk_ns_per_ast_node": 219.469820384624
+    },
+    "closure": {
+      "treewalk_exec_s": 3.3403798759973142,
+      "native_cpython_s": 0.02598854200914502,
+      "cpp_vm_exec_s": 0.12076620798325166,
+      "total_ratio": 27.659888736926902,
+      "treewalk_over_native_cpython": 128.53279244452725,
+      "native_cpython_over_cpp": 0.21519713538367632,
+      "native_samples": [
+        0.02589637498022057,
+        0.025993917020969093,
+        0.025995916017564014,
+        0.026790083007654175,
+        0.025946584006305784,
+        0.02592483299667947,
+        0.02598854200914502
+      ],
+      "profile": {
+        "total_tottime_s": 1.010314288,
+        "dispatch_tottime_s": 0.467073556,
+        "dispatch_fraction": 0.4623052069516016,
+        "ast_node_visits": 1260019,
+        "profile_scale_factor": 10.0,
+        "ast_node_visits_at_full_scale": 12600190.0
+      },
+      "treewalk_ns_per_ast_node": 265.1055163451753
+    }
+  }
+}

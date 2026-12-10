@@ -82,12 +82,53 @@ The example is stored in `cpp/examples/counter.lang` and prints:
 15
 ```
 
+## Benchmarks
+
+The C++ bytecode VM executes three shared benchmark programs **22×–28× faster**
+than the Python tree-walk interpreter on an Apple M3 (median of 9 timed runs,
+total process wall-clock time):
+
+| Benchmark | Python tree-walk | C++ bytecode VM | Speedup |
+| --- | --- | --- | --- |
+| `fib` (call-heavy, `fib(27)`) | 2.3036 s | 0.0824 s | 27.9× |
+| `loop` (loop-heavy, 600k iterations) | 2.9301 s | 0.1359 s | 21.6× |
+| `closure` (closure-heavy, 600k invocations) | 3.3734 s | 0.1227 s | 27.5× |
+| `startup` (near-empty program) | 0.0331 s | 0.0019 s | 17.3× |
+
+Because the two implementations use different surface syntax, every benchmark is
+written twice and the runner verifies both versions produce byte-identical
+output before it times anything.
+
+**This ratio conflates two effects** that were changed at the same time:
+compiled C++ versus the CPython interpreter, *and* bytecode dispatch versus AST
+tree-walking. It is not a measurement of bytecode-versus-tree-walking on its
+own. A separate analysis probe holding the host fixed finds this VM is in fact
+about 5× *slower* than CPython running the same algorithms natively, so the
+speedup is driven mostly by the tree-walker's per-operation cost rather than by
+native compilation.
+
+Full methodology, environment, the confound in detail, the isolation attempt,
+and limitations are in [benchmarks/VM_BENCHMARK.md](benchmarks/VM_BENCHMARK.md).
+Reproduce with:
+
+```bash
+python3 benchmarks/run_benchmarks.py --runs 9 --warmup 2
+python3 benchmarks/isolate_overhead.py --repeat 7
+```
+
 ## Project structure
 
 ```text
 .
 ├── LANGUAGE_SPEC.md
 ├── README.md
+├── benchmarks
+│   ├── VM_BENCHMARK.md
+│   ├── cpp
+│   ├── isolate_overhead.py
+│   ├── python
+│   ├── results
+│   └── run_benchmarks.py
 ├── cpp
 │   ├── CMakeLists.txt
 │   ├── examples

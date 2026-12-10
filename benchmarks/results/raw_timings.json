@@ -1,0 +1,597 @@
+{
+  "environment": {
+    "os": "Darwin 25.5.0 (26.5.2)",
+    "machine": "arm64",
+    "cpu": "Apple M3",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cmake": "cmake version 4.2.1",
+    "cmake_build_type": "Release",
+    "python": "CPython 3.12.4",
+    "python_executable": "/Applications/anaconda/anaconda3/bin/python3"
+  },
+  "config": {
+    "runs": 9,
+    "warmup": 2
+  },
+  "summaries": [
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "expected_output": "0\n",
+      "python": {
+        "median": 0.03305266599636525,
+        "min": 0.028664083016337827,
+        "max": 0.04233774999738671
+      },
+      "cpp": {
+        "median": 0.0019119589996989816,
+        "min": 0.0016778330027591437,
+        "max": 0.0023131250054575503
+      },
+      "median_ratio": 17.287329906953577
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "expected_output": "196418\n",
+      "python": {
+        "median": 2.303624292020686,
+        "min": 2.260743667022325,
+        "max": 2.421346540999366,
+        "median_minus_startup": 2.2705716260243207
+      },
+      "cpp": {
+        "median": 0.08242037499439903,
+        "min": 0.08080316698760726,
+        "max": 0.09930745800375007,
+        "median_minus_startup": 0.08050841599470004
+      },
+      "median_ratio": 27.949694382939068,
+      "startup_adjusted_ratio": 28.202910192318214
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "expected_output": "998500000\n",
+      "python": {
+        "median": 2.930142083001556,
+        "min": 2.854267707996769,
+        "max": 2.979227333999006,
+        "median_minus_startup": 2.8970894170051906
+      },
+      "cpp": {
+        "median": 0.13591149999410845,
+        "min": 0.1355678749969229,
+        "max": 0.13937041698955,
+        "median_minus_startup": 0.13399954099440947
+      },
+      "median_ratio": 21.559191702899113,
+      "startup_adjusted_ratio": 21.6201443341217
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "expected_output": "1200000\n",
+      "python": {
+        "median": 3.3734325419936795,
+        "min": 3.3071283750177827,
+        "max": 3.4687999169982504,
+        "median_minus_startup": 3.3403798759973142
+      },
+      "cpp": {
+        "median": 0.12267816698295064,
+        "min": 0.12207645899616182,
+        "max": 0.12498566700378433,
+        "median_minus_startup": 0.12076620798325166
+      },
+      "median_ratio": 27.49823073621981,
+      "startup_adjusted_ratio": 27.659888736926902
+    }
+  ],
+  "samples": [
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 0,
+      "seconds": 0.04233774999738671
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 1,
+      "seconds": 0.03503987498697825
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 2,
+      "seconds": 0.0358031670039054
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 3,
+      "seconds": 0.03384062499389984
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 4,
+      "seconds": 0.03305266599636525
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 5,
+      "seconds": 0.03242804101319052
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 6,
+      "seconds": 0.031998999998904765
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 7,
+      "seconds": 0.029129125003237277
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "python",
+      "run_index": 8,
+      "seconds": 0.028664083016337827
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 0,
+      "seconds": 0.00200995898921974
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 1,
+      "seconds": 0.0019119589996989816
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 2,
+      "seconds": 0.0019517090113367885
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 3,
+      "seconds": 0.0020267920044716448
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 4,
+      "seconds": 0.0017520840046927333
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 5,
+      "seconds": 0.0018055419786833227
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 6,
+      "seconds": 0.0016778330027591437
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 7,
+      "seconds": 0.0023131250054575503
+    },
+    {
+      "benchmark": "startup",
+      "kind": "baseline",
+      "runtime": "cpp",
+      "run_index": 8,
+      "seconds": 0.0018601249903440475
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 0,
+      "seconds": 2.3478236249939073
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 1,
+      "seconds": 2.3562371659791097
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 2,
+      "seconds": 2.260743667022325
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 3,
+      "seconds": 2.274254500021925
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 4,
+      "seconds": 2.2804472080024425
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 5,
+      "seconds": 2.303624292020686
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 6,
+      "seconds": 2.421346540999366
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 7,
+      "seconds": 2.3237836659827735
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 8,
+      "seconds": 2.2620502499921713
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 0,
+      "seconds": 0.08080316698760726
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 1,
+      "seconds": 0.08183974999701604
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 2,
+      "seconds": 0.08220899998559617
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 3,
+      "seconds": 0.08100295899203047
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 4,
+      "seconds": 0.08660000000963919
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 5,
+      "seconds": 0.0872374999744352
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 6,
+      "seconds": 0.09930745800375007
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 7,
+      "seconds": 0.08242037499439903
+    },
+    {
+      "benchmark": "fib",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 8,
+      "seconds": 0.08316999999806285
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 0,
+      "seconds": 2.931028667022474
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 1,
+      "seconds": 2.979227333999006
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 2,
+      "seconds": 2.88937991700368
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 3,
+      "seconds": 2.9445011249918025
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 4,
+      "seconds": 2.8939091250067577
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 5,
+      "seconds": 2.854267707996769
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 6,
+      "seconds": 2.8807068330061156
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 7,
+      "seconds": 2.930142083001556
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 8,
+      "seconds": 2.9350048329797573
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 0,
+      "seconds": 0.135866917000385
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 1,
+      "seconds": 0.13569408300099894
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 2,
+      "seconds": 0.13916979200439528
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 3,
+      "seconds": 0.13933579198783264
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 4,
+      "seconds": 0.13937041698955
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 5,
+      "seconds": 0.1359780830098316
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 6,
+      "seconds": 0.13582541700452566
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 7,
+      "seconds": 0.13591149999410845
+    },
+    {
+      "benchmark": "loop",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 8,
+      "seconds": 0.1355678749969229
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 0,
+      "seconds": 3.4353980839950964
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 1,
+      "seconds": 3.382116708002286
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 2,
+      "seconds": 3.3201487079786602
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 3,
+      "seconds": 3.3734325419936795
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 4,
+      "seconds": 3.3408163340063766
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 5,
+      "seconds": 3.3071283750177827
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 6,
+      "seconds": 3.4687999169982504
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 7,
+      "seconds": 3.430872500000987
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "python",
+      "run_index": 8,
+      "seconds": 3.3291325000172947
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 0,
+      "seconds": 0.12498566700378433
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 1,
+      "seconds": 0.12207645899616182
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 2,
+      "seconds": 0.12267816698295064
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 3,
+      "seconds": 0.12321216700365767
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 4,
+      "seconds": 0.12464841597829945
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 5,
+      "seconds": 0.12248745799297467
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 6,
+      "seconds": 0.12230879100388847
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 7,
+      "seconds": 0.12217333298758604
+    },
+    {
+      "benchmark": "closure",
+      "kind": "workload",
+      "runtime": "cpp",
+      "run_index": 8,
+      "seconds": 0.12365595801384188
+    }
+  ]
+}
